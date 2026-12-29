@@ -1,0 +1,21 @@
+name: Publish SlotCheck
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --check dashboard.js && node --check app.js && node --test
+      - name: Package static app
+        run: zip SlotCheck.zip index.html dashboard.css dashboard.js app.js check.js week.js sample.csv README.md
+      - name: Publish runnable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" SlotCheck.zip --verify-tag --title "SlotCheck $GITHUB_REF_NAME" --notes "Download SlotCheck.zip, extract it, and open index.html in Chrome. Import sample.csv to try the weekly planner. No server or account required."
