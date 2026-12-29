@@ -33,3 +33,6 @@ Node 24 passed 12/12 tests. Playwright MCP browser_evaluate at 360 and 1280 px v
 - Ship. Local static archive. Public repository and hosted release pending.
 - Automate. GitHub workflow configured for pushes and pull requests. No hosted run verified.
 - Session metadata recovered after initial notes. One observed model and effort configuration. No intentional switching claimed.
+
+## Public repository
+Published main with GitHub noreply metadata. GitHub Actions run 52470238831 passed for 9aa1c98. Earlier local-only status reports above are historical.

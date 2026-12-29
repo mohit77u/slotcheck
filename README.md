@@ -1,4 +1,9 @@
 # SlotCheck
+
+[Download the runnable ZIP](https://github.com/mohit77u/slotcheck/releases/latest/download/SlotCheck.zip) · [Test runs](https://github.com/mohit77u/slotcheck/actions)
+
+Extract the ZIP before opening index.html. Developer commands below use the full repository.
+
 Open index.html in Chrome or run python3 -m http.server 8000 --bind 127.0.0.1 from this directory and visit http://127.0.0.1:8000. Use the same browser and origin for saved data. No account required.
 
 Load example on an empty day. Physics lab starts at 10:05 after a class ending at 10:00 with a 12-minute walk. Expect a suggested 10:12 start. Edit the walk to 5 minutes to resolve the conflict.
