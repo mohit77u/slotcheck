@@ -41,6 +41,32 @@ Mon,Biology,B,09:00,09:30,5
 - **Fix** — Replace the same-day entry in place. Cross-day moves still append to the destination.
 - **Verify** — [Failing case](https://github.com/mohit77u/slotcheck/commit/7b412da) and [fix](https://github.com/mohit77u/slotcheck/commit/6a2a77f). Run the browser suite below to check the resulting order at both widths.
 
+### Replay SC-01 before and after the fix
+
+Start in a clone of the current repository on main. Use Node 24, npm, Python 3 and Google Chrome. Keep port 38271 free. The separate worktree leaves your current checkout unchanged.
+
+**1. Reproduce on the historical commit.** Run in a POSIX shell.
+
+```sh
+git worktree add --detach ../slotcheck-sc01 7b412da
+(cd ../slotcheck-sc01 && npm ci && npm run build && npm run browser)
+```
+
+The last command should exit with an assertion failure. The observed order must be Biology then Algebra, while the test expects Algebra then Biology. An installation error, timeout or other failure does not reproduce SC-01.
+
+**2. Verify the fix.** The parentheses above keep your shell in the original repository. Run the same [Playwright test](tests/browser.cjs) on the current build and the live site.
+
+```sh
+npm ci
+npm run build
+npm run browser
+npm run browser -- --live
+```
+
+Both runs should print `360 passed` and `1280 passed`. The test checks class order after a location edit. To verify the delay manually, reload the planner after saving Hall C and check that Biology still shows 65 minutes late.
+
+[Verified release workflow for v2.0.1](https://github.com/mohit77u/slotcheck/actions/runs/52476595419)
+
 ### Earlier findings
 
 - **Missing icon** — The first prototype requested a missing favicon on page load. [An inline icon fixed the 404](https://github.com/mohit77u/slotcheck/commit/6b05d4a). The current browser suite flags HTTP responses of 400 or higher.
