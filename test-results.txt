@@ -1,0 +1,14 @@
+✔ Short 7 min (2.130213ms)
+✔ Spare 0 min (0.316235ms)
+✔ Overlap 10 min (0.235893ms)
+✔ Spare 10 min (0.240131ms)
+✔ invalid time (0.938865ms)
+✔ negative walk (0.338319ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 159.301183
