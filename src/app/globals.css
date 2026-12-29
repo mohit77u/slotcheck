@@ -1,0 +1,107 @@
+@import "tailwindcss" source("../");
+@custom-variant dark (&:is(.dark *));
+@theme inline {
+  --color-primary: var(--brand);
+  --color-primary-foreground: var(--base);
+  --color-background: var(--surface);
+  --color-input: var(--line);
+  --color-ring: #32a991;
+  --color-accent: #9ae5b566;
+}
+.shell {
+  --base: #f5f6ef;
+  --brand: #134c42;
+  --surface: white;
+  --line: #cddbd3;
+  background: var(--base);
+  color: var(--brand);
+  min-height: 100vh;
+}
+.dark {
+  --base: #0e2522;
+  --brand: #cff8e4;
+  --surface: #183731;
+  --line: #406258;
+  color-scheme: dark;
+}
+button {
+  cursor: pointer;
+}
+h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.panel,
+.chip,
+#week button,
+.metric {
+  padding: 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+}
+.metric,
+#week button[aria-pressed="true"] {
+  background: #134c42;
+  color: white;
+}
+.metric:nth-child(3) {
+  background: #daf9ad;
+  color: #123e32;
+}
+#week button,
+.chip {
+  padding: 0.65rem 0.18rem;
+  font-size: clamp(0.65rem, 2vw, 0.9rem);
+}
+.chip {
+  display: block;
+  width: 100%;
+  cursor: grab;
+  margin-top: 0.5rem;
+}
+.late {
+  color: #873506;
+  background: #ffefd9;
+  border-color: #f7bd78;
+}
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-width: 0;
+}
+input,
+select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  padding: 0.6rem;
+  background: var(--surface);
+  margin-top: 0.25rem;
+}
+input[hidden],
+#printout {
+  display: none;
+}
+@media print {
+  header,
+  .screen {
+    display: none !important;
+  }
+  #printout {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  #printout section {
+    break-inside: avoid;
+    margin-top: 1rem;
+  }
+  .shell,
+  .metric {
+    background: white;
+    color: black;
+  }
+}

@@ -12,10 +12,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --check dashboard.js && node --check app.js && node --test
+      - run: npm ci
+      - run: npm run typecheck && npm test && npm run build
+      - run: npm run browser
       - name: Package static app
-        run: zip SlotCheck.zip index.html dashboard.css dashboard.js app.js check.js week.js sample.csv README.md
+        run: cd out && zip -r ../SlotCheck.zip .
       - name: Publish runnable release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" SlotCheck.zip --verify-tag --title "SlotCheck $GITHUB_REF_NAME" --notes "Download SlotCheck.zip, extract it, and open index.html in Chrome. Import sample.csv to try the weekly planner. No server or account required."
+        run: gh release create "$GITHUB_REF_NAME" SlotCheck.zip --verify-tag --title "SlotCheck $GITHUB_REF_NAME" --notes "Download SlotCheck.zip, extract it and run python3 -m http.server 3000 --bind 127.0.0.1 inside that folder. Open http://127.0.0.1:3000 in Chrome. Import sample.csv to try the planner."

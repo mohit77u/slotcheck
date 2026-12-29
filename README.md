@@ -1,26 +1,48 @@
 # SlotCheck
 
-[Download the runnable ZIP](https://github.com/mohit77u/slotcheck/releases/latest/download/SlotCheck.zip) · [Test runs](https://github.com/mohit77u/slotcheck/actions)
+Plan a campus week around actual walking times. A class ending at 10:00 and a lab starting at 10:05 look compatible until you add the 12-minute walk. SlotCheck flags the seven-minute delay and previews a 10:12 start, including its impact on later classes.
 
-Extract the ZIP before opening index.html. Developer commands below use the full repository.
+[Runnable releases](https://github.com/mohit77u/slotcheck/releases) · [CI results](https://github.com/mohit77u/slotcheck/actions) · [Sample CSV](public/sample.csv)
 
-Open index.html in Chrome or run python3 -m http.server 8000 --bind 127.0.0.1 from this directory and visit http://127.0.0.1:8000. Use the same browser and origin for saved data. No account required.
+## Try the planner
 
-Load example on an empty day. Physics lab starts at 10:05 after a class ending at 10:00 with a 12-minute walk. Expect a suggested 10:12 start. Edit the walk to 5 minutes to resolve the conflict.
+For the v2 ZIP, extract SlotCheck.zip and run the following inside the extracted directory with Python 3 installed.
 
-Enter walks manually for each incoming trip. Recheck after reordering or removing classes. The planner preserves durations and pushes later classes forward in start order. It assumes flexible times, supports one day and does not update external calendars.
+    python3 -m http.server 3000 --bind 127.0.0.1
 
-Run node --test with Node 24. No packages required.
+Open http://127.0.0.1:3000 in Chrome. Choose Sample CSV, then Import CSV. Six classes and two delayed arrivals should appear. Select Monday, preview Optimize day, confirm and try Undo.
 
-## Weekly view
-Select Mon through Sun to edit one day. The legacy single-day schedule appears on Monday. Orange bars indicate the proportion of delayed classes. Import replaces the entire week after confirmation. Use sample.csv to try six classes and two delays. Use UTF-8, exact header day,title,place,start,end,walk and one record per line. Days use Mon to Sun, times use HH:MM, walks use whole minutes. Quote fields containing commas. Limit 500 records and 250 KB.
+- Drag a class in Weekly timetable or use Edit and change Day. Review walking times after every move. The first walk each day is ignored.
+- Optimization keeps order and duration, only shifts later and refuses midnight overflow. Use it for flexible classes. It cannot change an institutional timetable.
+- Print / PDF prints the weekly summary and classes. Choose Save as PDF in the browser.
+- Import replaces the week after confirmation. Use the sample header, Mon through Sun, 24-hour HH:MM times, integer walks and one record per line. Quote fields containing commas. Maximum 500 records and 250 KB.
+- The schedule stays in browser storage. Existing v1 keys are read on the same origin. A different domain, port, browser profile or file URL has separate storage. Undo lasts one change until reload.
 
-## Evidence
-Install Python reportlab and run python3 pack.py after committing. Review the local PDF before sharing. The generator includes only evidence.md, Git subjects and the Node test summary. Update manually with verified session records.
+## Development
 
-## Weekly dashboard
-The four totals are class duration, walks between classes on each day, number of delayed classes and maximum delay. Open Weekly timetable to drag a class between days. With touch or keyboard, choose Edit, change Day and save. Review incoming walks after any move. Undo reverses one schedule change until reload. Print / PDF opens the browser print dialog. Choose Save as PDF.
+Use Node 24 and npm. Run npm ci and npm run dev. For a production preview run npm run build and npm run preview. Next.js generates the static site in out/. Vercel can import this repository with the Next.js preset. No secrets or database required.
 
-Optimize day previews the earliest feasible starts for flexible classes. It keeps order, duration and walk times, never starts a class early and rejects a finish at or after midnight. Confirm only when you can actually change those times. No outside timetable is updated.
+| Path | Responsibility |
+|---|---|
+| src/app | App Router, metadata, Tailwind v4 theme and print styles |
+| src/components | React planner, metrics, class editor and shadcn/ui button |
+| src/hooks | Client storage, theme and undo |
+| src/lib | Pure scheduling, CSV validation and optimization |
+| src/types | Shared Lesson and Week types |
+| public | Synthetic CSV fixture |
+| tests | TypeScript unit and Playwright browser checks |
 
-For browser regression tests use Chrome and Playwright available to Node, then run node browser.cjs. This uses isolated synthetic schedules and produces sample-week.pdf. GitHub Actions runs syntax and unit checks only.
+Strict TypeScript shares schedule types across the editor and algorithm. The static export keeps the planner usable without a backend. The shadcn/ui button uses Radix Slot with local theme tokens. Its MIT notice is in SHADCN-LICENSE.md.
+
+## Verification
+
+    npm run typecheck
+    npm test
+    npm run build
+    npm run browser
+
+The browser test uses installed Google Chrome, Python 3 and loopback port 38271. It seeds a synthetic legacy schedule and checks the production export at 360 and 1280 pixels. GitHub Actions runs these checks on push and pull request. Version tags also build a release archive.
+
+## Development evidence
+
+See evidence.md for project decisions and limitations. With Python ReportLab installed, python3 pack.py generates a local summary of the current Git history, evidence log and test counts. It does not export session transcripts. Review private records separately before sharing.

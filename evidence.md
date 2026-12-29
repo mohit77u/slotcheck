@@ -36,3 +36,10 @@ Node 24 passed 12/12 tests. Playwright MCP browser_evaluate at 360 and 1280 px v
 
 ## Public repository
 Published main with GitHub noreply metadata. GitHub Actions run 52470238831 passed for 9aa1c98. Earlier local-only status reports above are historical.
+
+## Next.js migration · 2026-12-29
+- Goal. Isolate schedule calculations from UI and persistence, keep v1 storage readable and produce a static release.
+- Build. Next.js App Router, React, strict TypeScript, Tailwind v4, Radix-based shadcn/ui Button and isolated client storage hook. No backend or external schedule processing.
+- Review. The previous Playwright script timed out on the retired #target selector. Updated the test to select the named day field. Kept the 20 original algorithm cases and added a synthetic legacy storage check.
+- Verification. npm run typecheck, npm test (20 passed), npm run build and npm run browser passed locally. Chrome widths 360 and 1280 checked legacy reading, CSV, optimization, undo, theme reload, moving classes and print visibility.
+- Release change. Next.js assets require HTTP. A v2 archive needs a static server such as Python http.server. Separate origins do not share schedules.

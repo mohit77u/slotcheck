@@ -1,6 +1,1 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "buildCommand": "node --test && mkdir -p dist && cp index.html dashboard.css dashboard.js app.js check.js week.js sample.csv dist/",
-  "outputDirectory": "dist"
-}
+{ "framework": "nextjs", "buildCommand": "npm run build" }
