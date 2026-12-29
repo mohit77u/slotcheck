@@ -1,14 +1,20 @@
-✔ Short 7 min (2.100805ms)
-✔ Spare 0 min (0.289752ms)
-✔ Overlap 10 min (0.23077ms)
-✔ Spare 10 min (0.315241ms)
-✔ invalid time (0.928286ms)
-✔ negative walk (0.39263ms)
-ℹ tests 6
+✔ Short 7 min (2.415241ms)
+✔ Spare 0 min (0.293934ms)
+✔ Overlap 10 min (0.245524ms)
+✔ Spare 10 min (0.217078ms)
+✔ invalid time (1.009264ms)
+✔ negative walk (0.339775ms)
+✔ sort without mutating and ignore initial walk (1.872048ms)
+✔ delay propagates through next transfer (0.454637ms)
+✔ nested overlap preserves duration (0.389741ms)
+✔ overnight suggestion stays above midnight (0.795783ms)
+✔ reject zero duration (3.633459ms)
+✔ allow empty schedule (0.439078ms)
+ℹ tests 12
 ℹ suites 0
-ℹ pass 6
+ℹ pass 12
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 143.121739
+ℹ duration_ms 164.336733
