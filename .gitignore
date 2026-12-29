@@ -4,3 +4,6 @@ SlotCheck-draft.pdf
 SlotCheck-*.pdf
 SlotCheck-*.zip
 sample-week.pdf
+
+.vercel/
+dist/
