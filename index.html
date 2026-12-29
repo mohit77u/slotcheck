@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SlotCheck · Day planner</title><link rel="icon" href="data:,">
+<title>SlotCheck · Week planner</title><link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}body{margin:auto;padding:28px 5%;max-width:1180px;background:#f5f6f0;color:#163c36;font:16px/1.5 system-ui}
 header,nav,article{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -19,12 +19,30 @@ button:hover{background:#e4f4db}button[type=submit]{width:100%;background:#14594
 .times{display:grid;grid-template-columns:1fr 1fr;gap:10px}.times label{min-width:0}
 nav{justify-content:flex-start;flex-wrap:wrap}form p{font-size:14px}
 @media(max-width:800px){main{grid-template-columns:1fr}article{padding:16px}article div{flex-basis:100%}header small{font-size:12px}}
+
+#week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:16px 0}
+#week button{padding:12px 0;min-width:0}
+#week button[aria-pressed=true]{background:#103f36;color:white}
+#week b{display:block;font-size:19px}
+#week i{display:block;height:6px;margin:8px 12%;background:#cad7cf;border-radius:6px;overflow:hidden}
+#week em{display:block;height:100%;background:#f59743}
+#week small{font-size:12px}
+#report{margin:0 0 18px;font-size:14px}
+#notice{color:#873611}
+a{color:#165449}
+@media(max-width:520px){#week{gap:3px}#week button,#week small{font-size:11px}}
 </style>
-<header>◩ SlotCheck <small id="storage">Saved on this device</small></header>
-<h1>Plan your day</h1>
+<header>◩ SlotCheck <small id="storage">Local schedule</small></header>
+<h1>Plan your week</h1>
 <p>Check every walk between classes. Times use a 24-hour clock.</p>
+
+<nav><button id="importBtn">Import CSV</button><input id="csv" type="file" accept=".csv" hidden>
+<a href="sample.csv" download>Sample CSV</a></nav>
+<div id="notice" role="status"></div>
+<div id="week" aria-label="Choose a day"></div>
+<p id="report"></p>
 <main><section><div id="summary" aria-live="polite"></div><div id="cards"></div>
-<nav><button id="sample">Load example</button><button id="clear">Clear day</button></nav></section>
+<nav><button id="sample">Load day example</button><button id="clear">Clear day</button></nav></section>
 <form><h2>Add a class</h2>
 <label>Class name<input name="title" required maxlength="60" placeholder="Design studio"></label>
 <label>Location<input name="place" maxlength="60" placeholder="North block"></label>
@@ -33,4 +51,4 @@ nav{justify-content:flex-start;flex-wrap:wrap}form p{font-size:14px}
 <p>The first walk is ignored. Check walks after reordering. Suggestions preserve class duration and include earlier delays.</p>
 <div id="error" role="alert"></div><button type="submit">Add class</button>
 <button type="button" id="cancel" hidden>Cancel edit</button></form></main>
-<script src="check.js"></script><script src="app.js"></script></html>
+<script src="check.js"></script><script src="week.js"></script><script src="app.js"></script></html>

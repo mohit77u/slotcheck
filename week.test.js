@@ -1,0 +1,13 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const parse = require('./week')
+const {plan} = require('./check')
+const sample = require('node:fs').readFileSync(__dirname+'/sample.csv','utf8')
+test('sample groups days and isolates delays',()=>{
+  const week = parse('\ufeff'+sample.replaceAll('\n','\r\n'))
+  assert.equal(week[1][0].place,'Studio, North')
+  assert.deepEqual(week.map(d=>plan(d).filter(x=>x.spare<0).length),[1,0,1,0,0,0,0])
+})
+test('escaped quotes',()=>assert.equal(parse(sample.replace('Art','"Art ""A"""'))[1][0].title,'Art "A"'))
+for(const value of ['Bad','Mon,A,B,25:00,11:00,0','Sun,A,B,09:00,10:00,-1','Mon,"A,B,09:00,10:00,1'])
+  test('reject bad row '+value,()=>assert.throws(()=>parse(sample+value),/Row 8/))

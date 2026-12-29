@@ -13,3 +13,12 @@ Playwright MCP via stdio, isolated headless Chrome, localhost. At 360 and 1280 p
 ## 2026-12-29 day planner
 Expanded the prototype to a sorted day with manually entered walks and local browser storage. Chose a forward pass to retain class lengths and show cumulative delay. Reviewed nested conflicts and midnight overflow with regression cases.
 Node 24 passed 12/12 tests. Playwright MCP browser_evaluate at 360 and 1280 px verified example delay, editing, deletion, invalid end time, creation, persistence after navigation and no horizontal page overflow. Used synthetic classes and isolated Chrome. No real device test.
+
+## Weekly planner · 2026-12-29
+- Understand and plan. A single-day schedule cannot isolate travel between weekdays. Use seven independent lists and a strict CSV schema.
+- Build. Added weekday navigation, orange delay bars, CSV validation before replacement and legacy Monday fallback.
+- Test and review. Node 24 passed 18 tests. Playwright MCP simulated file selection and confirmation responses at 360 and 1280 px. Both showed six classes and two delays after reload. Wednesday suggested 15:35. Malformed row 8 and cancel preserved stored data. No horizontal overflow.
+- Document. README and sample.csv contain synthetic examples.
+- Ship. Local prototype only. Public release pending.
+- Automate. Added GitHub Actions workflow for push and PR. Hosted run pending.
+- Codex capabilities used include shell execution, Git, Node and browser MCP. Full transcript, per-session timing, model, reasoning effort and token records are not included. Verify before submission.

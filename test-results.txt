@@ -1,20 +1,26 @@
-✔ Short 7 min (2.415241ms)
-✔ Spare 0 min (0.293934ms)
-✔ Overlap 10 min (0.245524ms)
-✔ Spare 10 min (0.217078ms)
-✔ invalid time (1.009264ms)
-✔ negative walk (0.339775ms)
-✔ sort without mutating and ignore initial walk (1.872048ms)
-✔ delay propagates through next transfer (0.454637ms)
-✔ nested overlap preserves duration (0.389741ms)
-✔ overnight suggestion stays above midnight (0.795783ms)
-✔ reject zero duration (3.633459ms)
-✔ allow empty schedule (0.439078ms)
-ℹ tests 12
+✔ Short 7 min (2.417525ms)
+✔ Spare 0 min (0.329716ms)
+✔ Overlap 10 min (0.266325ms)
+✔ Spare 10 min (0.214151ms)
+✔ invalid time (1.043295ms)
+✔ negative walk (0.316312ms)
+✔ sort without mutating and ignore initial walk (2.076751ms)
+✔ delay propagates through next transfer (0.404784ms)
+✔ nested overlap preserves duration (0.602417ms)
+✔ overnight suggestion stays above midnight (0.785313ms)
+✔ reject zero duration (0.364186ms)
+✔ allow empty schedule (0.225412ms)
+✔ sample groups days and isolates delays (4.904215ms)
+✔ escaped quotes (0.642799ms)
+✔ reject bad row Bad (2.621745ms)
+✔ reject bad row Mon,A,B,25:00,11:00,0 (0.496901ms)
+✔ reject bad row Sun,A,B,09:00,10:00,-1 (0.422669ms)
+✔ reject bad row Mon,"A,B,09:00,10:00,1 (0.333706ms)
+ℹ tests 18
 ℹ suites 0
-ℹ pass 12
+ℹ pass 18
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 164.336733
+ℹ duration_ms 176.587785
