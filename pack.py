@@ -7,7 +7,7 @@ from reportlab.lib.styles import getSampleStyleSheet
 
 root = Path(__file__).resolve().parent
 styles = getSampleStyleSheet()
-story = [Paragraph("SlotCheck | Evidence draft", styles["Title"])]
+story = [Paragraph("SlotCheck | Development evidence", styles["Title"])]
 def section(title, content):
     story.append(Paragraph(title, styles["Heading2"]))
     for line in content.splitlines():
@@ -18,6 +18,6 @@ def section(title, content):
 
 section("Development record", (root/"evidence.md").read_text())
 story.append(PageBreak())
-section("Local commits", check_output(["git","log","--format=%h %s"], cwd=root, text=True))
+section("Project commits", check_output(["git","log","--format=%h %s"], cwd=root, text=True))
 section("Latest local test summary", "\n".join((root/"test-results.txt").read_text().splitlines()[-8:]))
 SimpleDocTemplate(str(root/"SlotCheck-draft.pdf")).build(story)

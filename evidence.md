@@ -43,3 +43,9 @@ Published main with GitHub noreply metadata. GitHub Actions run 52470238831 pass
 - Review. The previous Playwright script timed out on the retired #target selector. Updated the test to select the named day field. Kept the 20 original algorithm cases and added a synthetic legacy storage check.
 - Verification. npm run typecheck, npm test (20 passed), npm run build and npm run browser passed locally. Chrome widths 360 and 1280 checked legacy reading, CSV, optimization, undo, theme reload, moving classes and print visibility.
 - Release change. Next.js assets require HTTP. A v2 archive needs a static server such as Python http.server. Separate origins do not share schedules.
+
+## Release audit · 2026-12-29
+- Ship. Public planner at https://slotcheck-smoky.vercel.app/ and GitHub repository at https://github.com/mohit77u/slotcheck. The early pending entries are historical.
+- Review. Production Chrome reproduced SC-01. Editing only the location of the first of two simultaneous classes reversed their order. The test commit 7b412da records the failing case.
+- Fix. Replace same-day edits at their original position. Preserve cross-day moves. README includes the synthetic fixture, expected delay and actual result.
+- Verification. TypeScript, 20 unit tests, static build and local Chrome checks passed at 360 and 1280 px. The expanded browser test checks sample downloads, invalid CSV preservation and tied starts. Use npm run browser -- --live for production.

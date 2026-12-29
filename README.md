@@ -2,9 +2,51 @@
 
 Plan a campus week around actual walking times. A class ending at 10:00 and a lab starting at 10:05 look compatible until you add the 12-minute walk. SlotCheck flags the seven-minute delay and previews a 10:12 start, including its impact on later classes.
 
-[Runnable releases](https://github.com/mohit77u/slotcheck/releases) · [CI results](https://github.com/mohit77u/slotcheck/actions) · [Sample CSV](public/sample.csv)
+[Open the live planner](https://slotcheck-smoky.vercel.app/) · [Runnable releases](https://github.com/mohit77u/slotcheck/releases) · [CI results](https://github.com/mohit77u/slotcheck/actions) · [Sample CSV](public/sample.csv)
 
-## Try the planner
+## Quick demo
+
+Open the live planner in a fresh browser profile. Download **Sample CSV** and use **Import CSV**. Confirming an import replaces the saved week. Expect six classes and two delays. On Monday, **Optimize day** previews Physics lab moving from 10:05–11:00 to 10:12–11:07. Confirm, then use **Undo** to restore the original schedule. Choose Wednesday to see an overlapping class.
+
+## Build with Codex
+
+| Stage | Work and evidence |
+|---|---|
+| Understand | Identify a gap in ordinary timetables using the [campus fixture](public/sample.csv). Travel times are entered by the student. |
+| Plan | Preserve duration and order, carry delays forward, and keep each weekday independent. Store schedules on the device. |
+| Build | [Next.js migration](https://github.com/mohit77u/slotcheck/commit/64392e5) separates the UI, storage and [planner](src/lib/schedule.ts). |
+| Test | [Unit and browser tests](tests) cover timing, malformed CSV, migration, optimization, editing and print layout. |
+| Review | Reproduce and correct equal-start edits. See the regression record below. |
+| Document | [Agent instructions](AGENTS.md), setup below and [chronological development notes](evidence.md). |
+| Ship | [Live app](https://slotcheck-smoky.vercel.app/) and [versioned downloads](https://github.com/mohit77u/slotcheck/releases). |
+| Automate | [CI](.github/workflows/tests.yml) checks pushes and pull requests. [Release automation](.github/workflows/release.yml) tests and packages tags. |
+
+Codex assisted with planning, implementation, shell tests, Playwright MCP checks, Git history and release verification. The submission PDF contains session metadata and redacted chat records. It is kept separate from the public source.
+
+## Bug reproduction and fixes
+
+### SC-01 · Location edits changed the order of simultaneous classes
+
+Reproduced on the original v2.0.0 deployment. Import this synthetic CSV, edit Algebra's location to Hall C and save without changing the time.
+
+```csv
+day,title,place,start,end,walk
+Mon,Algebra,A,09:00,10:00,0
+Mon,Biology,B,09:00,09:30,5
+```
+
+- **Expected** — Algebra stays first. Biology remains 65 minutes late.
+- **Observed** — Biology moved first and Algebra became 30 minutes late.
+- **Cause** — Saving removed the edited class and appended it. The time sort retained the changed order when start times matched.
+- **Fix** — Replace the same-day entry in place. Cross-day moves still append to the destination.
+- **Verify** — [Failing case](https://github.com/mohit77u/slotcheck/commit/7b412da) and [fix](https://github.com/mohit77u/slotcheck/commit/6a2a77f). Run the browser suite below to check the resulting order at both widths.
+
+### Earlier findings
+
+- **Missing icon** — The first prototype requested a missing favicon on page load. [An inline icon fixed the 404](https://github.com/mohit77u/slotcheck/commit/6b05d4a). The current browser suite flags HTTP responses of 400 or higher.
+- **Migration test** — The mobile edit test timed out because the old day selector no longer existed. Targeting the named day field restored coverage. This was a test issue.
+
+## Try the planner locally
 
 For the v2 ZIP, extract SlotCheck.zip and run the following inside the extracted directory with Python 3 installed.
 
@@ -40,6 +82,8 @@ Strict TypeScript shares schedule types across the editor and algorithm. The sta
     npm test
     npm run build
     npm run browser
+
+To repeat the same checks against the public deployment, run `npm run browser -- --live`. The tests use isolated Chrome contexts and synthetic data.
 
 The browser test uses installed Google Chrome, Python 3 and loopback port 38271. It seeds a synthetic legacy schedule and checks the production export at 360 and 1280 pixels. GitHub Actions runs these checks on push and pull request. Version tags also build a release archive.
 
