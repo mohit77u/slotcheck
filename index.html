@@ -31,24 +31,28 @@ nav{justify-content:flex-start;flex-wrap:wrap}form p{font-size:14px}
 #notice{color:#873611}
 a{color:#165449}
 @media(max-width:520px){#week{gap:3px}#week button,#week small{font-size:11px}}
-</style>
-<header>◩ SlotCheck <small id="storage">Local schedule</small></header>
+</style><link rel="stylesheet" href="dashboard.css">
+<header>◩ SlotCheck <small id="storage">Local schedule</small><button id="theme">Dark mode</button></header>
 <h1>Plan your week</h1>
 <p>Check every walk between classes. Times use a 24-hour clock.</p>
 
-<nav><button id="importBtn">Import CSV</button><input id="csv" type="file" accept=".csv" hidden>
+<div id="metrics"></div>
+<nav><button id="export">Print / PDF</button><button id="undo" disabled>Undo</button><button id="importBtn">Import CSV</button><input id="csv" type="file" accept=".csv" hidden>
 <a href="sample.csv" download>Sample CSV</a></nav>
 <div id="notice" role="status"></div>
 <div id="week" aria-label="Choose a day"></div>
 <p id="report"></p>
+<details id="board"><summary>Weekly timetable · drag a class to another day</summary>
+<div id="grid"></div><p>Moving keeps the original time. Recheck walks after moving.</p></details>
+<div id="printout"></div>
 <main><section><div id="summary" aria-live="polite"></div><div id="cards"></div>
-<nav><button id="sample">Load day example</button><button id="clear">Clear day</button></nav></section>
+<nav><button id="fix">Optimize day</button><button id="sample">Load day example</button><button id="clear">Clear day</button></nav></section>
 <form><h2>Add a class</h2>
-<label>Class name<input name="title" required maxlength="60" placeholder="Design studio"></label>
+<label>Day<select id="target"></select></label><label>Class name<input name="title" required maxlength="60" placeholder="Design studio"></label>
 <label>Location<input name="place" maxlength="60" placeholder="North block"></label>
 <div class="times"><label>Starts<input type="time" name="start" required></label><label>Ends<input type="time" name="end" required></label></div>
 <label>Walk from previous class (min)<input name="walk" type="number" min="0" max="1440" required value="0"></label>
 <p>The first walk is ignored. Check walks after reordering. Suggestions preserve class duration and include earlier delays.</p>
 <div id="error" role="alert"></div><button type="submit">Add class</button>
 <button type="button" id="cancel" hidden>Cancel edit</button></form></main>
-<script src="check.js"></script><script src="week.js"></script><script src="app.js"></script></html>
+<script src="check.js"></script><script src="week.js"></script><script src="dashboard.js"></script><script src="app.js"></script></html>

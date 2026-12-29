@@ -53,6 +53,7 @@ function node(tag,text) {
 function editor(item) {
   editing = item
   form.reset()
+  $("target").value=day
   $('error').textContent = ''
   $('cancel').hidden = !item
   form.querySelector('h2').textContent = item ? 'Edit class' : 'Add a class'
@@ -64,6 +65,7 @@ function editor(item) {
 }
 function render() {
   calendar()
+  dashboard()
   items.sort((a,b)=>minutes(a.start)-minutes(b.start))
   const rows = plan(items)
   const issues = rows.filter(r=>r.spare<0).length
@@ -89,6 +91,7 @@ function render() {
   })
 }
 function save(next) {
+  remember()
   plan(next)
   items = week[day] = next
   try {
@@ -104,6 +107,12 @@ form.onsubmit = e=>{
   item.title = item.title.trim()
   item.walk = Number(item.walk)
   if(!item.title) return $('error').textContent = 'Enter a class name.'
+  const dest=Number($('target').value)
+  if(dest!==day){
+    try { plan([item]) } catch(err){ $('error').textContent=err.message; return }
+    transfer(editing,item,dest)
+    return
+  }
   try { save(editing ? items.map(x=>x===editing?item:x) : [...items,item]) }
   catch(err) { $('error').textContent = err.message }
 }
@@ -122,6 +131,7 @@ $('csv').onchange=async e=>{
     const incoming=parseWeek(await file.text())
     const size=incoming.flat().length
     if(!confirm('Replace the entire week with '+size+' classes?')) return
+    remember()
     localStorage.setItem(key,JSON.stringify(incoming))
     week=incoming
     $('storage').textContent='Saved on this device'
@@ -129,3 +139,5 @@ $('csv').onchange=async e=>{
     selectDay(week.findIndex(d=>d.length))
   } catch(err){ $('notice').textContent='Import failed. '+err.message }
 }
+
+initDashboard()

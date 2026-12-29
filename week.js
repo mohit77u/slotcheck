@@ -28,3 +28,13 @@ function parseWeek(text) {
   return week
 }
 if(typeof module !== 'undefined') module.exports = parseWeek
+
+// Keep the original sequence, even if moving a class past its successor.
+function optimize(list) {
+  const clock = n => [Math.floor(n/60),n%60].map(v=>String(v).padStart(2,'0')).join(':')
+  return validateDay(list).map(({title,place,walk,earliest,finish})=>{
+    if(finish>=1440) throw Error('This day cannot fit before midnight. Move a class to another day.')
+    return {title,place,walk,start:clock(earliest),end:clock(finish)}
+  })
+}
+if(typeof module !== 'undefined') module.exports.optimize = optimize

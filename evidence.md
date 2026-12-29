@@ -22,3 +22,14 @@ Node 24 passed 12/12 tests. Playwright MCP browser_evaluate at 360 and 1280 px v
 - Ship. Local prototype only. Public release pending.
 - Automate. Added GitHub Actions workflow for push and PR. Hosted run pending.
 - Codex capabilities used include shell execution, Git, Node and browser MCP. Full transcript, per-session timing, model, reasoning effort and token records are not included. Verify before submission.
+
+## Dashboard release · 2026-12-29
+- Understand. The target is a student comparing trips between campus buildings. User interviews remain pending. Test fixture Mon has a 5-minute gap and a 12-minute walk.
+- Plan. Keep data local. Preserve class order and durations. Optimize only flexible schedules with an explicit preview and undo. A day selector supports touch and keyboard alongside dragging.
+- Build. Added weekly totals, move between days, print view, dark theme and optimization.
+- Test. 20 Node tests passed. Playwright Chrome at 360 and 1280 px passed CSV import, optimization, undo, theme reload, day changes and print layout. Extracted PDF text includes six classes and two delays.
+- Review. Checked that fixes preserve duration, repeat without further changes and reject midnight overflow. Reordering retains manually entered walks, so users must review them.
+- Document. README includes setup, validation, data assumptions and controls.
+- Ship. Local static archive. Public repository and hosted release pending.
+- Automate. GitHub workflow configured for pushes and pull requests. No hosted run verified.
+- Session metadata recovered after initial notes. One observed model and effort configuration. No intentional switching claimed.
