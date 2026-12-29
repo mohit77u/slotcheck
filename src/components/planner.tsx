@@ -49,6 +49,15 @@ export default function Planner() {
     commit(week.map((old, i) => (i === day ? list : old)));
   }
   function move(source: Lesson | undefined, item: Lesson, dest: number) {
+    // Stable start-time sorting uses list order to break ties.
+    if (source && week[dest].includes(source)) {
+      const next = [...week];
+      next[dest] = week[dest].map((lesson) =>
+        lesson === source ? item : lesson,
+      );
+      commit(next, dest);
+      return;
+    }
     const next = week.map((list) => list.filter((x) => x !== source));
     next[dest].push(item);
     commit(next, dest);

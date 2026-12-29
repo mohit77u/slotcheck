@@ -2,26 +2,26 @@
 > slotcheck@2.0.0 test
 > tsx --test tests/*.test.ts
 
-✔ Short 7 min (2.78876ms)
-✔ Spare 0 min (0.292144ms)
-✔ Overlap 10 min (0.196884ms)
-✔ Spare 10 min (0.186425ms)
-✔ invalid time (0.972313ms)
-✔ negative walk (0.347293ms)
-✔ sort without mutating and ignore initial walk (2.076756ms)
-✔ delay propagates through next transfer (0.383898ms)
-✔ nested overlap preserves duration (0.747744ms)
-✔ overnight suggestion stays above midnight (0.628428ms)
-✔ reject zero duration (0.314288ms)
-✔ allow empty schedule (0.177601ms)
-✔ sample groups days and isolates delays (5.003792ms)
-✔ escaped quotes (0.640809ms)
-✔ reject bad row Bad (1.161493ms)
-✔ reject bad row Mon,A,B,25:00,11:00,0 (0.401545ms)
-✔ reject bad row Sun,A,B,09:00,10:00,-1 (0.324845ms)
-✔ reject bad row Mon,"A,B,09:00,10:00,1 (0.319573ms)
-✔ optimization is stable and preserves duration and source (0.924242ms)
-✔ reject impossible same-day optimization (0.472271ms)
+✔ Short 7 min (2.553337ms)
+✔ Spare 0 min (0.314046ms)
+✔ Overlap 10 min (0.224056ms)
+✔ Spare 10 min (0.215577ms)
+✔ invalid time (0.938774ms)
+✔ negative walk (2.023057ms)
+✔ sort without mutating and ignore initial walk (1.967252ms)
+✔ delay propagates through next transfer (0.386879ms)
+✔ nested overlap preserves duration (0.592938ms)
+✔ overnight suggestion stays above midnight (0.779848ms)
+✔ reject zero duration (0.44384ms)
+✔ allow empty schedule (0.210252ms)
+✔ sample groups days and isolates delays (5.706109ms)
+✔ escaped quotes (0.6095ms)
+✔ reject bad row Bad (1.0804ms)
+✔ reject bad row Mon,A,B,25:00,11:00,0 (0.436242ms)
+✔ reject bad row Sun,A,B,09:00,10:00,-1 (1.985004ms)
+✔ reject bad row Mon,"A,B,09:00,10:00,1 (0.378126ms)
+✔ optimization is stable and preserves duration and source (0.86934ms)
+✔ reject impossible same-day optimization (0.493598ms)
 ℹ tests 20
 ℹ suites 0
 ℹ pass 20
@@ -29,4 +29,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 447.718172
+ℹ duration_ms 299.595256
